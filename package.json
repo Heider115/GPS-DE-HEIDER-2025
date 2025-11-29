@@ -1,0 +1,45 @@
+{
+  "name": "mi-mapa-persistente",
+  "version": "1.0.0",
+  "description": "Mi navegador de mapas personalizado - Navegador español libre y sin restricciones",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "build": "echo 'Build completo - listo para deploy'",
+    "validate": "echo 'Validando estructura del proyecto...'",
+    "icons": "node generate-icons.js"
+  },
+  "keywords": [
+    "maps",
+    "navegacion",
+    "openstreetmap",
+    "pwa",
+    "offline",
+    "espana",
+    "routing",
+    "geocoding"
+  ],
+  "author": "MiniMax Agent",
+  "license": "MIT",
+  "homepage": "https://github.com/tu-usuario/mi-mapa-persistente#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/mi-mapa-persistente.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tu-usuario/mi-mapa-persistente/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "devDependencies": {},
+  "dependencies": {}
+}

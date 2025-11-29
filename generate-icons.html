@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Iconos - Mi Mapa</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 2rem; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .icon-preview { display: inline-block; margin: 1rem; text-align: center; }
+        canvas { border: 1px solid #ccc; margin: 0.5rem; }
+        button { padding: 1rem 2rem; margin: 1rem; font-size: 1rem; }
+        .instructions { background: #f0f8ff; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗺️ Generador de Iconos - Mi Mapa Personal</h1>
+        
+        <div class="instructions">
+            <h3>📋 Instrucciones:</h3>
+            <ol>
+                <li>Los iconos se generarán automáticamente en diferentes tamaños</li>
+                <li>Haz clic derecho en cada imagen y "Guardar imagen como..."</li>
+                <li>Guárdalas en la carpeta <code>icons/</code> con el nombre correspondiente</li>
+                <li>Acepta cuando el navegador pregunte por permisos de descarga</li>
+            </ol>
+        </div>
+        
+        <button onclick="generateAllIcons()">🚀 Generar Todos los Iconos</button>
+        <button onclick="downloadAll()">⬇️ Descargar Todo</button>
+        
+        <div id="icons-container"></div>
+    </div>
+
+    <script>
+        const svgIcon = `
+        <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="256" cy="256" r="256" fill="#007AFF"/>
+            <g transform="translate(256,256)">
+                <path d="M0,-120 C-66,0 -120,54 -120,120 C-120,186 -66,240 0,240 C66,240 120,186 120,120 C120,54 66,0 0,-120 Z" fill="white" opacity="0.9"/>
+                <circle cx="0" cy="0" r="48" fill="#007AFF"/>
+                <path d="M-24,0 L24,0 M0,-24 L0,24" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                <path d="M-180,-80 Q-120,-40 -60,-20" stroke="white" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M180,-80 Q120,-40 60,-20" stroke="white" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M-120,80 Q-60,60 0,60" stroke="white" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+                <path d="M120,80 Q60,60 0,60" stroke="white" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+            </g>
+            <text x="256" y="420" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="white">MAPA</text>
+        </svg>`;
+
+        const iconSizes = [
+            { size: 72, name: 'icon-72x72' },
+            { size: 96, name: 'icon-96x96' },
+            { size: 128, name: 'icon-128x128' },
+            { size: 144, name: 'icon-144x144' },
+            { size: 152, name: 'icon-152x152' },
+            { size: 192, name: 'icon-192x192' },
+            { size: 384, name: 'icon-384x384' },
+            { size: 512, name: 'icon-512x512' }
+        ];
+
+        function generateIcon(size, name) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            canvas.id = name;
+            
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            img.onload = function() {
+                ctx.clearRect(0, 0, size, size);
+                ctx.drawImage(img, 0, 0, size, size);
+                
+                // Crear contenedor visual
+                const container = document.createElement('div');
+                container.className = 'icon-preview';
+                container.innerHTML = `
+                    <h4>${name}</h4>
+                    <p>${size}x${size}px</p>
+                `;
+                container.appendChild(canvas);
+                
+                document.getElementById('icons-container').appendChild(container);
+            };
+            
+            img.src = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+        }
+
+        function generateAllIcons() {
+            document.getElementById('icons-container').innerHTML = '';
+            iconSizes.forEach(icon => generateIcon(icon.size, icon.name));
+        }
+
+        function downloadAll() {
+            iconSizes.forEach(icon => {
+                setTimeout(() => {
+                    const canvas = document.getElementById(icon.name);
+                    if (canvas) {
+                        const link = document.createElement('a');
+                        link.download = `${icon.name}.png`;
+                        link.href = canvas.toDataURL();
+                        link.click();
+                    }
+                }, iconSizes.indexOf(icon) * 200); // Delay entre descargas
+            });
+        }
+
+        // Generar iconos automáticamente
+        window.onload = function() {
+            generateAllIcons();
+        };
+    </script>
+</body>
+</html>
